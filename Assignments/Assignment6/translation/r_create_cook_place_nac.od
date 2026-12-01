@@ -1,0 +1,6 @@
+# if there's already a place for the associated cook
+
+cook:RAM_Cook
+
+p:RAM_PNPlace
+:RAM_generic_link (p -> cook)

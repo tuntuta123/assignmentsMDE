@@ -1,0 +1,6 @@
+# if there's already a place for the associated tool
+
+tool:RAM_Tool
+
+p:RAM_PNPlace
+:RAM_generic_link (p -> tool)

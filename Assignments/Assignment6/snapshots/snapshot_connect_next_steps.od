@@ -1,0 +1,130 @@
+
+step1:Step {
+    description = "Boil water and cook the noodles";
+    number = 1;
+    duration = 3;
+}
+step2:Step {
+    number = 2;
+    duration = 1;
+    description = "add salt and mix";
+}
+start_step1:PNTransition
+finish_step1:PNTransition
+finish_step2:PNTransition
+start_step2:PNTransition
+boiledNoodlesState:DishState {
+    served = 0;
+}
+mixing:Mixing {
+    attended = True;
+}
+chef:Cook {
+    name = "Freddy";
+    skillLevel = 1;
+}
+cooking:Cooking {
+    attended = True;
+}
+stove:Stove
+processingState:PNPlaceState {
+    numTokens = 0;
+}
+readyState0:PNPlaceState {
+    numTokens = 0;
+}
+readyState:PNPlaceState {
+    numTokens = 0;
+}
+ps0:PNPlaceState {
+    numTokens = 1;
+}
+ps1:PNPlaceState {
+    numTokens = 1;
+}
+ps:PNPlaceState {
+    numTokens = 1;
+}
+processingState0:PNPlaceState {
+    numTokens = 0;
+}
+clock:Clock {
+    time = 0;
+}
+noodles:Noodles {
+    amount = 200;
+    unit = "grams";
+}
+salt:Salt {
+    unit = "grams";
+    amount = 5;
+}
+pot:Pot
+ready_step2:PNPlace
+cook_chef:PNPlace
+ready_step1:PNPlace
+processing_step2:PNPlace
+processing_step1:PNPlace
+tool_pot:PNPlace
+tool_stove:PNPlace
+water:Water {
+    amount = 2;
+    unit = "liter";
+}
+chefState:CookState {
+    busy = False;
+}
+potState:ToolState {
+    inUse = False;
+}
+stoveState:ToolState {
+    inUse = False;
+}
+boiledNoodles:Dish {
+    difficulty = 1;
+    dishName = "boiled noodles";
+    serves = 2;
+    cooktime = 5;
+}
+:generic_link (ready_step1 -> step1)
+:generic_link (finish_step2 -> step2)
+:generic_link (finish_step1 -> step1)
+:generic_link (tool_pot -> pot)
+:generic_link (tool_stove -> stove)
+:generic_link (cook_chef -> chef)
+:generic_link (start_step1 -> step1)
+:generic_link (processing_step1 -> step1)
+:generic_link (processing_step2 -> step2)
+:generic_link (start_step2 -> step2)
+:generic_link (ready_step2 -> step2)
+:hasIngredient (step1 -> noodles)
+:hasIngredient (step2 -> salt)
+:hasIngredient (step1 -> water)
+:pn_of (ps1 -> tool_stove)
+:pn_of (processingState -> processing_step1)
+:pn_of (readyState -> ready_step1)
+:pn_of (readyState0 -> ready_step2)
+:pn_of (ps0 -> tool_pot)
+:pn_of (processingState0 -> processing_step2)
+:pn_of (ps -> cook_chef)
+:stateOfTool (potState -> pot)
+:stateOfTool (stoveState -> stove)
+:hasTool (step1 -> pot)
+:hasTool (step1 -> stove)
+:hasTool (step2 -> pot)
+:stateOfDish (boiledNoodlesState -> boiledNoodles)
+:hasAction (step1 -> cooking)
+:hasAction (step2 -> mixing)
+:nextStep (step1 -> step2)
+:stateOfCook (chefState -> chef)
+:hasCook (step2 -> chef)
+:hasCook (step1 -> chef)
+:arc (ready_step1 -> start_step1)
+:arc (finish_step1 -> ready_step2)
+:arc (start_step2 -> processing_step2)
+:arc (ready_step2 -> start_step2)
+:arc (start_step1 -> processing_step1)
+:arc (processing_step2 -> finish_step2)
+:arc (processing_step1 -> finish_step1)
+:hasStep (boiledNoodles -> step2)
+:hasStep (boiledNoodles -> step1)

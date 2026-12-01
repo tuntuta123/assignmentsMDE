@@ -1,0 +1,14 @@
+# creation of the cook with dynamic naming and a token
+
+cook:RAM_Cook
+
+p:RAM_PNPlace {
+    name = `f"cook_{get_name(matched('cook'))}"`;
+}
+
+ps:RAM_PNPlaceState {
+    RAM_numTokens = `1`;
+}
+
+:RAM_pn_of (ps -> p)
+:RAM_generic_link (p -> cook)

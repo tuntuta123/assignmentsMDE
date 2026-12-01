@@ -1,0 +1,10 @@
+# prevent the creation of duplicate petri net elements
+# if a ready place already exists for this step, skip it
+
+step:RAM_Step
+
+ready:RAM_PNPlace {
+    condition = `get_name(this).startswith("ready_")`;
+}
+
+:RAM_generic_link (ready -> step)

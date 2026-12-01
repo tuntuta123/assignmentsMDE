@@ -1,0 +1,5 @@
+# each step is represented by two places: ready and processing
+# starting a step requires the necessary resources to be available
+# finishing a step enables the next step in the sequence (will implement in another rule)
+
+step:RAM_Step

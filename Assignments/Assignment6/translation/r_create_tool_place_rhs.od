@@ -1,0 +1,14 @@
+# creation of the tool with dynamic naming and a token
+
+tool:RAM_Tool
+
+p:RAM_PNPlace {
+    name = `f"tool_{get_name(matched('tool'))}"`;
+}
+
+ps:RAM_PNPlaceState {
+    RAM_numTokens = `1`;
+}
+
+:RAM_pn_of (ps -> p)
+:RAM_generic_link (p -> tool)

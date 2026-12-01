@@ -1,0 +1,6 @@
+# avoid duplicates
+
+finish:RAM_PNTransition
+ready:RAM_PNPlace
+
+:RAM_arc (finish -> ready)

@@ -22,7 +22,10 @@ print("Ramifying")
 ramified_merged_mm = ramify(state, merged_mm)
 
 rule_names = [
-    # TODO: this is where your rules go
+    "create_cook_place",
+    "create_tool_place",
+    "create_step",
+    "connect_next_steps",
 ]
 
 print("Loading rules")
