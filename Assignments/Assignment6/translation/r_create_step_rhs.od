@@ -1,43 +1,121 @@
-step:RAM_Step
 
-# create places representing the execution states of the step
-ready:RAM_PNPlace {
-    name = `f"ready_{get_name(matched('step'))}"`;
+step:RAM_Step {
+    condition = ```
+        # step's name and duration
+        step_name = get_name(this)
+
+        # enforce a minimum duration of one timestep
+        duration = max(1, get_slot_value(this, "duration"))
+
+        # create the ready place where orders wait until the required resources are available
+        ready = create_object(f"ready_{step_name}", "PNPlace")
+        ready_state = create_object(None, "PNPlaceState")
+
+        # initially, no orders are waiting to start this step
+        set_slot_value(ready_state, "numTokens", 0)
+
+        create_link(None, "pn_of", ready_state, ready)
+        create_link(None, "generic_link", ready, this)
+
+        # create a place representing the number of waiting orders
+        # that are allowed to start during the current timestep
+        eligible = create_object(f"eligible_{step_name}", "PNPlace")
+        eligible_state = create_object(None, "PNPlaceState")
+
+        # initially, no orders are eligible to start
+        set_slot_value(eligible_state, "numTokens", 0)
+
+        create_link(None, "pn_of", eligible_state, eligible)
+        create_link(None, "generic_link", eligible, this)
+
+        # create a place for permissions that cannot be used until the next timestep
+        # when an order finishes its previous step, it receives a pending permission
+        pending = create_object(f"pending_{step_name}", "PNPlace")
+        pending_state = create_object(None, "PNPlaceState")
+
+        # initially, no permissions are waiting to become eligible
+        set_slot_value(pending_state, "numTokens", 0)
+
+        create_link(None, "pn_of", pending_state, pending)
+        create_link(None, "generic_link", pending, this)
+
+        # pending permissions will be transferred to the eligible place
+        # by the global time control mechanism
+        # this prevents an order from finishing a step and starting
+        # its next step within the same timestep
+
+        # create the two transitions responsible for starting and finishing the step
+        start = create_object(f"start_{step_name}", "PNTransition")
+        finish = create_object(f"finish_{step_name}", "PNTransition")
+
+        # these links will allow transformation rules to find the start and finish transitions of this step
+        create_link(None, "generic_link", start, this)
+        create_link(None, "generic_link", finish, this)
+
+        # starting the step consumes one waiting order token
+        # and one eligibility token
+        # resource requirements will be connected in separate rules
+        create_link(None, "arc", ready, start)
+        create_link(None, "arc", eligible, start)
+
+        # create a shared permission place for all tick transitions
+        # this prevents a step from progressing multiple times
+        # within the same timestep
+        permission = create_object(f"tick_permission_{step_name}", "PNPlace")
+        permission_state = create_object(None, "PNPlaceState")
+
+        # initially no progression is allowed
+        # the global time ctrl mechanism will provide permission tokens
+        set_slot_value(permission_state, "numTokens", 0)
+
+        create_link(None, "pn_of", permission_state, permission)
+        create_link(None, "generic_link", permission, this)
+
+        previous = None
+
+        # create a chain of processing places based on the duration
+        # duration + 1 places are needed because processing_0
+        # represents the state where we just started processing
+        # and no time has elapsed yet
+        #
+        # for example, duration = 3:
+        # processing_0 -> | -> processing_1 -> | -> processing_2 -> | -> processing_3 -> | -> finito
+
+        for i in range(duration + 1):
+
+            # each place represents the number of timesteps that have elapsed since the step started
+            processing = create_object(f"processing_{step_name}_{i}", "PNPlace")
+            processing_state = create_object(None, "PNPlaceState")
+
+            # initially no order is being processed
+            set_slot_value(processing_state, "numTokens", 0)
+
+            create_link(None, "pn_of", processing_state, processing)
+            create_link(None, "generic_link", processing, this)
+
+            if i == 0:
+                # first processing place is reached directly by starting the step
+                create_link(None, "arc", start, processing)
+
+            else:
+                # create a transition representing one timestep of progression between two processing places
+                tick = create_object(f"tick_{step_name}_{i}", "PNTransition")
+
+                # consume the order token from the previous stage and move it to the next processing stage
+                create_link(None, "arc", previous, tick)
+                create_link(None, "arc", tick, processing)
+
+                # every tick consumes a token from the shared permission place
+                # so the step can progress at most once per timestep
+                create_link(None, "arc", permission, tick)
+                create_link(None, "generic_link", tick, this)
+
+            previous = processing
+
+        # after the loop, previous refers to the final processing place
+        create_link(None, "arc", previous, finish)
+
+        # releasing resources and connecting the finish transition to the next step will be handled by separate rules
+        # as suggested in the assignment files
+    ```;
 }
-
-processing:RAM_PNPlace {
-    name = `f"processing_{get_name(matched('step'))}"`;
-}
-
-# initialize both places with zero tokens
-# a step cannot start until it receives a token
-readyState:RAM_PNPlaceState {
-    RAM_numTokens = `0`;
-}
-
-processingState:RAM_PNPlaceState {
-    RAM_numTokens = `0`;
-}
-
-:RAM_pn_of (readyState -> ready)
-:RAM_pn_of (processingState -> processing)
-
-# create transitions for starting and finishing the step
-start:RAM_PNTransition {
-    name = `f"start_{get_name(matched('step'))}"`;
-}
-
-finish:RAM_PNTransition {
-    name = `f"finish_{get_name(matched('step'))}"`;
-}
-
-# connect places and transitions
-:RAM_arc (ready -> start)
-:RAM_arc (start -> processing)
-:RAM_arc (processing -> finish)
-
-
-:RAM_generic_link (ready -> step)
-:RAM_generic_link (processing -> step)
-:RAM_generic_link (start -> step)
-:RAM_generic_link (finish -> step)

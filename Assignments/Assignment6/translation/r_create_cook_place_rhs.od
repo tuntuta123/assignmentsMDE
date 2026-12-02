@@ -1,14 +1,34 @@
-# creation of the cook with dynamic naming and a token
-
 cook:RAM_Cook
 
-p:RAM_PNPlace {
+# create a place representing the availability of the cook
+available:RAM_PNPlace {
     name = `f"cook_{get_name(matched('cook'))}"`;
 }
 
-ps:RAM_PNPlaceState {
+# initially, the cook is available
+availableState:RAM_PNPlaceState {
     RAM_numTokens = `1`;
 }
 
-:RAM_pn_of (ps -> p)
-:RAM_generic_link (p -> cook)
+:RAM_pn_of (availableState -> available)
+:RAM_generic_link (available -> cook)
+
+# create a place indicating whether the cook has already
+# performed an action during the current timestep
+hasMoved:RAM_PNPlace {
+    name = `f"has_moved_{get_name(matched('cook'))}"`;
+}
+
+# initially, the cook has not performed any action
+hasMovedState:RAM_PNPlaceState {
+    RAM_numTokens = `0`;
+}
+
+:RAM_pn_of (hasMovedState -> hasMoved)
+:RAM_generic_link (hasMoved -> cook)
+
+# inhibitor arcs will prevent the cook from performing
+# multiple actions within the same timestep
+
+# the global time control mechanism will reset hasMoved
+# during each time advancement

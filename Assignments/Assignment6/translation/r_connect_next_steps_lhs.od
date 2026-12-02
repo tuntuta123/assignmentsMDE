@@ -1,19 +1,24 @@
-# creating steps only connected the transitions and places in one step
-# we need to connect step_finish transitions with next_step_ready places
-
 step:RAM_Step
 next:RAM_Step
 
-# select the steps with nextStep connection between them
+# identify two consecutive steps
 sequence:RAM_nextStep (step -> next)
 
+# identify the finish transition of the current step
 finish:RAM_PNTransition {
     condition = `get_name(this).startswith("finish_")`;
 }
 
+# identify the ready and pending places of the next step
 ready:RAM_PNPlace {
     condition = `get_name(this).startswith("ready_")`;
 }
 
+pending:RAM_PNPlace {
+    condition = `get_name(this).startswith("pending_")`;
+}
+
+
 finishLink:RAM_generic_link (finish -> step)
 readyLink:RAM_generic_link (ready -> next)
+pendingLink:RAM_generic_link (pending -> next)

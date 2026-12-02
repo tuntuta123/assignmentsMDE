@@ -1,5 +1,5 @@
-# each step is represented by two places: ready and processing
-# starting a step requires the necessary resources to be available
-# finishing a step enables the next step in the sequence (will implement in another rule)
+# each step is represented by a ready place and a chain of processing places
+# the length of the chain depends on the duration of the step
+# each progression requires a tick permission
 
 step:RAM_Step

@@ -12,3 +12,12 @@ ps:RAM_PNPlaceState {
 
 :RAM_pn_of (ps -> p)
 :RAM_generic_link (p -> tool)
+
+# starting a step will consume the tool token
+# preventing other steps from using the same tool
+
+# finishing the step will return the token
+# making the tool available again
+
+# these resource connections will be created
+# by the connect_tools transformation rule

@@ -3,13 +3,18 @@ next:RAM_Step
 
 sequence:RAM_nextStep (step -> next)
 
-# finish is a transitionand ready is a place
 finish:RAM_PNTransition
 ready:RAM_PNPlace
+pending:RAM_PNPlace
 
-# connection step(n)_finish -> step(n+1)_ready
+# preserve the existing traceability links
 finishLink:RAM_generic_link (finish -> step)
 readyLink:RAM_generic_link (ready -> next)
+pendingLink:RAM_generic_link (pending -> next)
 
-# connect the current step to the next step
+# move the completed order to the ready place of the next step
 :RAM_arc (finish -> ready)
+
+# create a pending permission for the order
+# the order must wait until the next timestep before becoming eligible to start its next step
+:RAM_arc (finish -> pending)
