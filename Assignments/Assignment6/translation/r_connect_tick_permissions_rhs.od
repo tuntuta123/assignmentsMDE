@@ -1,0 +1,29 @@
+step:RAM_Step
+
+permission:RAM_PNPlace
+permissionLink:RAM_generic_link (permission -> step)
+
+advanceTime:RAM_PNTransition
+endTick:RAM_PNTransition
+
+# every global time advancement provides one permission token to this step
+:RAM_arc (advanceTime -> permission)
+
+# time advancement cannot end while this step still has an unused tick permission
+:RAM_inh_arc (permission -> endTick)
+
+# transition responsible for consuming unused perms when the step does not need to progress
+# also to avoid potential deadlocks
+skipTick:RAM_PNTransition {
+    name = `f"skip_tick_{get_name(matched('step'))}"`;
+}
+
+# consuming the permission without moving an order token
+# allows inactive steps to participate in time advancement
+:RAM_arc (permission -> skipTick)
+
+# maintain traceability for subsequent transformation rules
+:RAM_generic_link (skipTick -> step)
+
+# inhibitor arcs preventing skipTick from firing while
+# progression is required will be created in a separate rule

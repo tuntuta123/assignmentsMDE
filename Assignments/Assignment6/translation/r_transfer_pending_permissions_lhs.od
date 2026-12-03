@@ -1,0 +1,23 @@
+step:RAM_Step
+
+# the pending permission place of the step
+pending:RAM_PNPlace {
+    condition = `get_name(this).startswith("pending_")`;
+}
+
+# the corresp eligibility place
+eligible:RAM_PNPlace {
+    condition = `get_name(this).startswith("eligible_")`;
+}
+
+# ensure both in same step
+pendingLink:RAM_generic_link (pending -> step)
+eligibleLink:RAM_generic_link (eligible -> step)
+
+timeAdvancing:RAM_PNPlace {
+    condition = `get_name(this) == "time_advancing"`;
+}
+
+endTick:RAM_PNTransition {
+    condition = `get_name(this) == "end_tick"`;
+}

@@ -1,0 +1,6 @@
+# dup li cate prevention
+
+pending:RAM_PNPlace
+endTick:RAM_PNTransition
+
+:RAM_inh_arc (pending -> endTick)

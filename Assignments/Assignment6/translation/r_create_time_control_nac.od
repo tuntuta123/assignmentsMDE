@@ -1,0 +1,5 @@
+# only one global time ctrl
+
+step:RAM_Step
+
+timeAdvancing:RAM_PNPlace {condition = `get_name(this) == "time_advancing"`;}

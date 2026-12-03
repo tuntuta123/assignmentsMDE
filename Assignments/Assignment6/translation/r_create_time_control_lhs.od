@@ -1,0 +1,4 @@
+# use an existing step as an anchor for the transformation
+# the time control mechanism is global and will be shared with all components
+
+step:RAM_Step

@@ -1,0 +1,13 @@
+step:RAM_Step
+
+processing:RAM_PNPlace
+processingLink:RAM_generic_link (processing -> step)
+
+tick:RAM_PNTransition
+progressionArc:RAM_arc (processing -> tick)
+
+skipTick:RAM_PNTransition
+skipLink:RAM_generic_link (skipTick -> step)
+
+# prevent the permission from being discarded while an order still needs to progress through this step
+:RAM_inh_arc (processing -> skipTick)

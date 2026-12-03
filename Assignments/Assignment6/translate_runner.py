@@ -26,6 +26,11 @@ rule_names = [
     "create_tool_place",
     "create_step",
     "connect_next_steps",
+    "create_time_control",
+    "connect_tick_permissions",
+    "connect_skip_tick",
+    "transfer_pending_permissions",
+    "block_execution_during_tick",
 ]
 
 print("Loading rules")

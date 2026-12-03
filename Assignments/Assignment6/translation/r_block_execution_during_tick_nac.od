@@ -1,0 +1,7 @@
+# prevent
+# duplicate
+
+timeAdvancing:RAM_PNPlace
+operation:RAM_PNTransition
+
+:RAM_inh_arc (timeAdvancing -> operation)

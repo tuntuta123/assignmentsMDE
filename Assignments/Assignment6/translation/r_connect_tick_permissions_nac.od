@@ -1,0 +1,6 @@
+# prevent duplication
+
+advanceTime:RAM_PNTransition
+permission:RAM_PNPlace
+
+:RAM_arc (advanceTime -> permission)

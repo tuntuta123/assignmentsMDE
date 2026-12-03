@@ -1,0 +1,17 @@
+step:RAM_Step
+
+# identify the permission place belonging to the current step
+permission:RAM_PNPlace {
+    condition = `get_name(this).startswith("tick_permission_")`;
+}
+
+permissionLink:RAM_generic_link (permission -> step)
+
+# identify the global time control transitions
+advanceTime:RAM_PNTransition {
+    condition = `get_name(this) == "advance_time"`;
+}
+
+endTick:RAM_PNTransition {
+    condition = `get_name(this) == "end_tick"`;
+}

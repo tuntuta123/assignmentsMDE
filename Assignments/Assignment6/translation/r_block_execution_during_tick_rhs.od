@@ -1,0 +1,10 @@
+timeAdvancing:RAM_PNPlace
+operation:RAM_PNTransition
+
+# prevent normal kitchen operations from firing
+# while the ta is in progress
+
+:RAM_inh_arc (timeAdvancing -> operation)
+
+# once end_tick consumes the time advancement token,
+# normal kitchen operations can become enabled again

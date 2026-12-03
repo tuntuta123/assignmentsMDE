@@ -1,0 +1,39 @@
+step:RAM_Step
+
+# create a place indicating whether the kitchen is currently in the time advancement phase
+timeAdvancing:RAM_PNPlace {
+    name = `"time_advancing"`;
+}
+
+# initially, the kitchen is in the normal execution phase
+#
+# 0 tokens: normal execution
+# 1 token: time advancement
+
+timeAdvancingState:RAM_PNPlaceState {RAM_numTokens = `0`;}
+
+:RAM_pn_of (timeAdvancingState -> timeAdvancing)
+
+# time advancement
+advanceTime:RAM_PNTransition {name = `"advance_time"`;}
+
+# completing time advancement
+endTick:RAM_PNTransition {name = `"end_tick"`;}
+
+# time advancement drops a token in the global time advancement place
+:RAM_arc (advanceTime -> timeAdvancing)
+
+# prevent another time advancement while the current one is still in progress
+# this also ensures that timeAdvancing never exceeds one token
+:RAM_inh_arc (timeAdvancing -> advanceTime)
+
+# completing time advancement consumes the phase token allowing normal kitchen operations to resume
+:RAM_arc (timeAdvancing -> endTick)
+
+# other rules will connect the global time control mechanism to individual steps and resources
+#
+# advanceTime will distribute tick permissions to all steps in the kitchen
+#
+# normal kitchen operations will be inhibited while timeAdvancing contains a token
+#
+# endTick will be inhibited until all processing progressions and timestep-related permission updates are completed

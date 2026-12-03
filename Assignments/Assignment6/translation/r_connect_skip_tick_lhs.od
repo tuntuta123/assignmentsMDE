@@ -1,0 +1,27 @@
+step:RAM_Step
+
+# identify a processing place belonging to the step
+processing:RAM_PNPlace {
+    condition = `get_name(this).startswith("processing_")`;
+}
+
+processingLink:RAM_generic_link (processing -> step)
+
+# identify a tick transition consuming a processing token
+tick:RAM_PNTransition {
+    condition = `get_name(this).startswith("tick_")`;
+}
+
+# only non-final processing places have an outgoing arc towards a tick transition
+# because processing_i -> tick_i transition means tick_i has finished. 
+# so the last tick wouldn't need a skip transition because the last processing place wouldn't actually be
+# processing but it would mean that the step has finished
+# indeed, silly naming.
+progressionArc:RAM_arc (processing -> tick)
+
+# identify the skip transition belonging to the same step
+skipTick:RAM_PNTransition {
+    condition = `get_name(this).startswith("skip_tick_")`;
+}
+
+skipLink:RAM_generic_link (skipTick -> step)

@@ -1,0 +1,35 @@
+step:RAM_Step
+
+pending:RAM_PNPlace
+eligible:RAM_PNPlace
+
+pendingLink:RAM_generic_link (pending -> step)
+eligibleLink:RAM_generic_link (eligible -> step)
+
+timeAdvancing:RAM_PNPlace
+endTick:RAM_PNTransition
+
+# transition responsible for converting pending to eligible during ta
+
+grantPermission:RAM_PNTransition {
+    name = `f"grant_permission_{get_name(matched('step'))}"`;
+}
+
+# consume one pending permission and produce one token
+
+:RAM_arc (pending -> grantPermission)
+:RAM_arc (grantPermission -> eligible)
+
+# create a self-loop with the global time advancement place
+#
+# this allows multiple pending permissions to be transferred in the same ta
+
+:RAM_arc (timeAdvancing -> grantPermission)
+:RAM_arc (grantPermission -> timeAdvancing)
+
+# prevent the global time advancement from ending prematurely
+
+:RAM_inh_arc (pending -> endTick)
+
+
+:RAM_generic_link (grantPermission -> step)
