@@ -9,7 +9,8 @@ step:RAM_Step {
 
         # create the ready place where orders wait until the required resources are available
         ready = create_object(f"ready_{step_name}", "PNPlace")
-        ready_state = create_object(None, "PNPlaceState")
+        ready_state = create_object(f"ready_state_{step_name}", "PNPlaceState")
+
 
         # initially, no orders are waiting to start this step
         set_slot_value(ready_state, "numTokens", 0)
@@ -20,7 +21,7 @@ step:RAM_Step {
         # create a place representing the number of waiting orders
         # that are allowed to start during the current timestep
         eligible = create_object(f"eligible_{step_name}", "PNPlace")
-        eligible_state = create_object(None, "PNPlaceState")
+        eligible_state = create_object(f"eligible_state_{step_name}", "PNPlaceState")
 
         # initially, no orders are eligible to start
         set_slot_value(eligible_state, "numTokens", 0)
@@ -31,7 +32,7 @@ step:RAM_Step {
         # create a place for permissions that cannot be used until the next timestep
         # when an order finishes its previous step, it receives a pending permission
         pending = create_object(f"pending_{step_name}", "PNPlace")
-        pending_state = create_object(None, "PNPlaceState")
+        pending_state = create_object(f"pending_state_{step_name}", "PNPlaceState")
 
         # initially, no permissions are waiting to become eligible
         set_slot_value(pending_state, "numTokens", 0)
@@ -62,7 +63,7 @@ step:RAM_Step {
         # this prevents a step from progressing multiple times
         # within the same timestep
         permission = create_object(f"tick_permission_{step_name}", "PNPlace")
-        permission_state = create_object(None, "PNPlaceState")
+        permission_state = create_object(f"tick_permission_state_{step_name}", "PNPlaceState")
 
         # initially no progression is allowed
         # the global time ctrl mechanism will provide permission tokens
@@ -85,7 +86,7 @@ step:RAM_Step {
 
             # each place represents the number of timesteps that have elapsed since the step started
             processing = create_object(f"processing_{step_name}_{i}", "PNPlace")
-            processing_state = create_object(None, "PNPlaceState")
+            processing_state = create_object(f"processing_state_{step_name}_{i}", "PNPlaceState")
 
             # initially no order is being processed
             set_slot_value(processing_state, "numTokens", 0)

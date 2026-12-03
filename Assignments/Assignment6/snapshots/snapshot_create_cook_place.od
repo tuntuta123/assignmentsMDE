@@ -1,17 +1,11 @@
 
-cooking:Cooking {
-    attended = True;
+noodles:Noodles {
+    amount = 200;
+    unit = "grams";
 }
 salt:Salt {
-    unit = "grams";
     amount = 5;
-}
-chef:Cook {
-    name = "Freddy";
-    skillLevel = 1;
-}
-clock:Clock {
-    time = 0;
+    unit = "grams";
 }
 stoveState:ToolState {
     inUse = False;
@@ -19,61 +13,73 @@ stoveState:ToolState {
 potState:ToolState {
     inUse = False;
 }
-pot:Pot
-water:Water {
-    amount = 2;
-    unit = "liter";
+clock:Clock {
+    time = 0;
 }
-cook_chef:PNPlace
+boiledNoodlesState:DishState {
+    served = 0;
+}
+pot:Pot
 stove:Stove
+chefState:CookState {
+    busy = False;
+}
+chef:Cook {
+    name = "Freddy";
+    skillLevel = 1;
+}
+boiledNoodles:Dish {
+    dishName = "boiled noodles";
+    serves = 2;
+    cooktime = 5;
+    difficulty = 1;
+}
+mixing:Mixing {
+    attended = True;
+}
+hasMovedState:PNPlaceState {
+    numTokens = 0;
+}
+availableState:PNPlaceState {
+    numTokens = 1;
+}
 step2:Step {
     duration = 1;
     description = "add salt and mix";
     number = 2;
 }
 step1:Step {
+    duration = 3;
     description = "Boil water and cook the noodles";
     number = 1;
-    duration = 3;
 }
-boiledNoodlesState:DishState {
-    served = 0;
+water:Water {
+    unit = "liter";
+    amount = 2;
 }
-mixing:Mixing {
+cook_chef:PNPlace
+has_moved_chef:PNPlace
+cooking:Cooking {
     attended = True;
 }
-boiledNoodles:Dish {
-    cooktime = 5;
-    difficulty = 1;
-    dishName = "boiled noodles";
-    serves = 2;
-}
-ps:PNPlaceState {
-    numTokens = 1;
-}
-noodles:Noodles {
-    amount = 200;
-    unit = "grams";
-}
-chefState:CookState {
-    busy = False;
-}
-:hasTool (step2 -> pot)
-:hasTool (step1 -> pot)
-:hasTool (step1 -> stove)
-:generic_link (cook_chef -> chef)
-:hasIngredient (step1 -> noodles)
-:hasIngredient (step2 -> salt)
-:hasIngredient (step1 -> water)
-:hasStep (boiledNoodles -> step1)
-:hasStep (boiledNoodles -> step2)
-:hasAction (step2 -> mixing)
 :hasAction (step1 -> cooking)
-:stateOfCook (chefState -> chef)
+:hasAction (step2 -> mixing)
+:stateOfDish (boiledNoodlesState -> boiledNoodles)
+:nextStep (step1 -> step2)
 :hasCook (step1 -> chef)
 :hasCook (step2 -> chef)
-:nextStep (step1 -> step2)
-:stateOfTool (stoveState -> stove)
+:hasStep (boiledNoodles -> step2)
+:hasStep (boiledNoodles -> step1)
+:pn_of (availableState -> cook_chef)
+:pn_of (hasMovedState -> has_moved_chef)
+:generic_link (has_moved_chef -> chef)
+:generic_link (cook_chef -> chef)
+:hasTool (step1 -> pot)
+:hasTool (step2 -> pot)
+:hasTool (step1 -> stove)
+:hasIngredient (step2 -> salt)
+:hasIngredient (step1 -> water)
+:hasIngredient (step1 -> noodles)
+:stateOfCook (chefState -> chef)
 :stateOfTool (potState -> pot)
-:pn_of (ps -> cook_chef)
-:stateOfDish (boiledNoodlesState -> boiledNoodles)
+:stateOfTool (stoveState -> stove)
