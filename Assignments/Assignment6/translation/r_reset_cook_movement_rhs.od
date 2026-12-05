@@ -1,0 +1,23 @@
+cook:RAM_Cook
+
+hasMoved:RAM_PNPlace
+hasMovedLink:RAM_generic_link (hasMoved -> cook)
+
+timeAdvancing:RAM_PNPlace
+endTick:RAM_PNTransition
+
+# transition that removes the "moved" token of the cook
+resetMoved:RAM_PNTransition {
+    name = `f"reset_moved_{get_name(matched('cook'))}"`;
+}
+:RAM_generic_link (resetMoved -> cook)
+
+:RAM_arc (hasMoved -> resetMoved)
+
+# self-loop with the time advancing place: the reset can only happen during time advancement
+:RAM_arc (timeAdvancing -> resetMoved)
+:RAM_arc (resetMoved -> timeAdvancing)
+
+# time advancement cannot end before the cook has been reset,
+# so in the next timestep every cook can act again
+:RAM_inh_arc (hasMoved -> endTick)

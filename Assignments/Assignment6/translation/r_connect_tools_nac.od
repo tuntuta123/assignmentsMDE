@@ -1,0 +1,5 @@
+# the tool is already connected to this step
+toolPlace:RAM_PNPlace
+start:RAM_PNTransition
+
+:RAM_arc (toolPlace -> start)

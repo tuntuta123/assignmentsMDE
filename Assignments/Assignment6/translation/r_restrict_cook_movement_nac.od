@@ -1,0 +1,5 @@
+# the restriction was already added for this step and cook
+start:RAM_PNTransition
+hasMoved:RAM_PNPlace
+
+:RAM_arc (start -> hasMoved)

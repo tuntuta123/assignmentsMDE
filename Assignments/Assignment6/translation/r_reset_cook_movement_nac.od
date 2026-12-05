@@ -1,0 +1,7 @@
+# the reset transition for this cook already exists
+cook:RAM_Cook
+
+resetMoved:RAM_PNTransition {
+    condition = `get_name(this).startswith("reset_moved_")`;
+}
+:RAM_generic_link (resetMoved -> cook)

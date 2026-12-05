@@ -30,6 +30,13 @@ rule_names = [
     "connect_tick_permissions",
     "connect_skip_tick",
     "transfer_pending_permissions",
+    # resources: tools and cooks
+    "connect_tools",
+    "connect_attended_cooks",
+    "connect_unattended_cooks",
+    # a cook can only do one action per timestep
+    "restrict_cook_movement",
+    "reset_cook_movement",
     "block_execution_during_tick",
 ]
 

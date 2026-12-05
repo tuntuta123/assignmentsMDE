@@ -1,0 +1,20 @@
+# keep everything from the LHS (anything left out would be deleted)
+step:RAM_Step
+tool:RAM_Tool
+stepTool:RAM_hasTool (step -> tool)
+
+toolPlace:RAM_PNPlace
+toolLink:RAM_generic_link (toolPlace -> tool)
+
+start:RAM_PNTransition
+finish:RAM_PNTransition
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)
+
+# starting the step takes the tool token, so no other step can use the tool meanwhile
+# (same as setting inUse = True in assignment 5)
+:RAM_arc (toolPlace -> start)
+
+# finishing the step gives the tool back, for both attended and unattended actions
+# the tool stays in use for the whole duration of the step
+:RAM_arc (finish -> toolPlace)

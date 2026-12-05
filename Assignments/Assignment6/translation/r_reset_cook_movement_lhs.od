@@ -1,0 +1,14 @@
+# every cook's "has moved" marker is cleared when time advances
+cook:RAM_Cook
+
+hasMoved:RAM_PNPlace {
+    condition = `get_name(this).startswith("has_moved_")`;
+}
+hasMovedLink:RAM_generic_link (hasMoved -> cook)
+
+timeAdvancing:RAM_PNPlace {
+    condition = `get_name(this) == "time_advancing"`;
+}
+endTick:RAM_PNTransition {
+    condition = `get_name(this) == "end_tick"`;
+}

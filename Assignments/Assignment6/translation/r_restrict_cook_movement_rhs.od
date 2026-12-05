@@ -1,0 +1,21 @@
+step:RAM_Step
+cook:RAM_Cook
+stepCook:RAM_hasCook (step -> cook)
+
+hasMoved:RAM_PNPlace
+hasMovedLink:RAM_generic_link (hasMoved -> cook)
+
+start:RAM_PNTransition
+finish:RAM_PNTransition
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)
+
+# starting or finishing the step marks the cook as "moved" in this timestep
+# (same as setting lastMovedAt = clock.time in assignment 5)
+:RAM_arc (start -> hasMoved)
+:RAM_arc (finish -> hasMoved)
+
+# while the cook has moved, they cannot start or finish anything else in this timestep
+# this also guarantees hasMoved never holds more than one token
+:RAM_inh_arc (hasMoved -> start)
+:RAM_inh_arc (hasMoved -> finish)

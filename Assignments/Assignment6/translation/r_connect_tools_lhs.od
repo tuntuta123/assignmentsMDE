@@ -1,0 +1,20 @@
+# a step that requires a tool
+step:RAM_Step
+tool:RAM_Tool
+stepTool:RAM_hasTool (step -> tool)
+
+# the place representing the availability of that tool (created by create_tool_place)
+toolPlace:RAM_PNPlace {
+    condition = `get_name(this).startswith("tool_")`;
+}
+toolLink:RAM_generic_link (toolPlace -> tool)
+
+# the start and finish transitions of the step (created by create_step)
+start:RAM_PNTransition {
+    condition = `get_name(this).startswith("start_")`;
+}
+finish:RAM_PNTransition {
+    condition = `get_name(this).startswith("finish_")`;
+}
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)

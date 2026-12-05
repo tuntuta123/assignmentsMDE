@@ -1,0 +1,5 @@
+# the cook is already connected to this step
+cookPlace:RAM_PNPlace
+start:RAM_PNTransition
+
+:RAM_arc (cookPlace -> start)

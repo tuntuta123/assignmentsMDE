@@ -1,0 +1,23 @@
+step:RAM_Step
+action:RAM_Action
+stepAction:RAM_hasAction (step -> action)
+
+cook:RAM_Cook
+stepCook:RAM_hasCook (step -> cook)
+
+cookPlace:RAM_PNPlace
+cookLink:RAM_generic_link (cookPlace -> cook)
+
+start:RAM_PNTransition
+finish:RAM_PNTransition
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)
+
+# unattended: the cook must be available to start and to finish the step,
+# but is not kept busy in between (can work on other orders meanwhile)
+# a self-loop (place -> transition -> place) "tests" for the token without consuming it
+:RAM_arc (cookPlace -> start)
+:RAM_arc (start -> cookPlace)
+
+:RAM_arc (cookPlace -> finish)
+:RAM_arc (finish -> cookPlace)

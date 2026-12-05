@@ -1,0 +1,19 @@
+# every cook of a step may only do one action (start OR finish) per timestep
+step:RAM_Step
+cook:RAM_Cook
+stepCook:RAM_hasCook (step -> cook)
+
+# the place that remembers whether the cook already acted in this timestep (created by create_cook_place)
+hasMoved:RAM_PNPlace {
+    condition = `get_name(this).startswith("has_moved_")`;
+}
+hasMovedLink:RAM_generic_link (hasMoved -> cook)
+
+start:RAM_PNTransition {
+    condition = `get_name(this).startswith("start_")`;
+}
+finish:RAM_PNTransition {
+    condition = `get_name(this).startswith("finish_")`;
+}
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)

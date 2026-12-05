@@ -1,0 +1,24 @@
+# a step with an ATTENDED action: the cook stays at the step for its whole duration
+step:RAM_Step
+action:RAM_Action {
+    RAM_attended = `get_value(this) == True`;
+}
+stepAction:RAM_hasAction (step -> action)
+
+cook:RAM_Cook
+stepCook:RAM_hasCook (step -> cook)
+
+# the availability place of the cook (the "has_moved_" place also links to the cook, so filter on the name)
+cookPlace:RAM_PNPlace {
+    condition = `get_name(this).startswith("cook_")`;
+}
+cookLink:RAM_generic_link (cookPlace -> cook)
+
+start:RAM_PNTransition {
+    condition = `get_name(this).startswith("start_")`;
+}
+finish:RAM_PNTransition {
+    condition = `get_name(this).startswith("finish_")`;
+}
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)

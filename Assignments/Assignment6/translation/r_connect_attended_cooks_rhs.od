@@ -1,0 +1,21 @@
+step:RAM_Step
+action:RAM_Action
+stepAction:RAM_hasAction (step -> action)
+
+cook:RAM_Cook
+stepCook:RAM_hasCook (step -> cook)
+
+cookPlace:RAM_PNPlace
+cookLink:RAM_generic_link (cookPlace -> cook)
+
+start:RAM_PNTransition
+finish:RAM_PNTransition
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)
+
+# attended: starting the step takes the cook token (cook becomes busy)
+# so the cook cannot start or finish anything else until this step is finished
+:RAM_arc (cookPlace -> start)
+
+# finishing the step returns the cook token (cook is free again)
+:RAM_arc (finish -> cookPlace)

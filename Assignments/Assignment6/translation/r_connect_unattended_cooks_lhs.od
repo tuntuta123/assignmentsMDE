@@ -1,0 +1,23 @@
+# a step with an UNATTENDED action: the cook is only needed at the start and at the finish
+step:RAM_Step
+action:RAM_Action {
+    RAM_attended = `get_value(this) == False`;
+}
+stepAction:RAM_hasAction (step -> action)
+
+cook:RAM_Cook
+stepCook:RAM_hasCook (step -> cook)
+
+cookPlace:RAM_PNPlace {
+    condition = `get_name(this).startswith("cook_")`;
+}
+cookLink:RAM_generic_link (cookPlace -> cook)
+
+start:RAM_PNTransition {
+    condition = `get_name(this).startswith("start_")`;
+}
+finish:RAM_PNTransition {
+    condition = `get_name(this).startswith("finish_")`;
+}
+startLink:RAM_generic_link (start -> step)
+finishLink:RAM_generic_link (finish -> step)
