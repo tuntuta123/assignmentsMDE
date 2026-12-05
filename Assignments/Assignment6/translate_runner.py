@@ -37,6 +37,12 @@ rule_names = [
     # a cook can only do one action per timestep
     "restrict_cook_movement",
     "reset_cook_movement",
+    # receiving and serving orders
+    "create_order_permission",
+    "reset_order_permission",
+    "create_order_acceptance",
+    "create_serving",
+    # must be last: blocks all normal operations created above during time advancement
     "block_execution_during_tick",
 ]
 

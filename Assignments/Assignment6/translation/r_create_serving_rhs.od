@@ -1,0 +1,85 @@
+dish:RAM_Dish
+lastStep:RAM_Step
+dishStep:RAM_hasStep (dish -> lastStep)
+
+finish:RAM_PNTransition
+finishLink:RAM_generic_link (finish -> lastStep)
+
+timeAdvancing:RAM_PNPlace
+endTick:RAM_PNTransition
+
+# serving works the same way as starting the next step:
+# an order can only be served in the timestep AFTER its last step was finished
+#
+# finish_last -> serve_ready  ---------------------------> serve -> served
+#             -> serve_pending -> grant_serve -> serve_eligible ^
+#                                 (during time advancement)
+
+# finished orders waiting to be served
+serveReady:RAM_PNPlace {
+    name = `f"serve_ready_{get_name(matched('dish'))}"`;
+}
+serveReadyState:RAM_PNPlaceState {
+    name = `f"serve_ready_state_{get_name(matched('dish'))}"`;
+    RAM_numTokens = `0`;
+}
+:RAM_pn_of (serveReadyState -> serveReady)
+:RAM_generic_link (serveReady -> dish)
+
+# permissions to serve that only become usable in the next timestep
+servePending:RAM_PNPlace {
+    name = `f"serve_pending_{get_name(matched('dish'))}"`;
+}
+servePendingState:RAM_PNPlaceState {
+    name = `f"serve_pending_state_{get_name(matched('dish'))}"`;
+    RAM_numTokens = `0`;
+}
+:RAM_pn_of (servePendingState -> servePending)
+:RAM_generic_link (servePending -> dish)
+
+# permissions to serve in the current timestep
+serveEligible:RAM_PNPlace {
+    name = `f"serve_eligible_{get_name(matched('dish'))}"`;
+}
+serveEligibleState:RAM_PNPlaceState {
+    name = `f"serve_eligible_state_{get_name(matched('dish'))}"`;
+    RAM_numTokens = `0`;
+}
+:RAM_pn_of (serveEligibleState -> serveEligible)
+:RAM_generic_link (serveEligible -> dish)
+
+# counts the served orders of this dish (like DishState.served in assignment 5)
+served:RAM_PNPlace {
+    name = `f"served_{get_name(matched('dish'))}"`;
+}
+servedState:RAM_PNPlaceState {
+    name = `f"served_state_{get_name(matched('dish'))}"`;
+    RAM_numTokens = `0`;
+}
+:RAM_pn_of (servedState -> served)
+:RAM_generic_link (served -> dish)
+
+# finishing the last step hands the order over for serving
+:RAM_arc (finish -> serveReady)
+:RAM_arc (finish -> servePending)
+
+# during time advancement, pending serve permissions become eligible
+# (same mechanism as transfer_pending_permissions for steps)
+grantServe:RAM_PNTransition {
+    name = `f"grant_serve_{get_name(matched('dish'))}"`;
+}
+:RAM_generic_link (grantServe -> dish)
+:RAM_arc (servePending -> grantServe)
+:RAM_arc (grantServe -> serveEligible)
+:RAM_arc (timeAdvancing -> grantServe)
+:RAM_arc (grantServe -> timeAdvancing)
+:RAM_inh_arc (servePending -> endTick)
+
+# actually serving the order
+serve:RAM_PNTransition {
+    name = `f"serve_{get_name(matched('dish'))}"`;
+}
+:RAM_generic_link (serve -> dish)
+:RAM_arc (serveReady -> serve)
+:RAM_arc (serveEligible -> serve)
+:RAM_arc (serve -> served)

@@ -1,0 +1,7 @@
+# serving for this dish was already created
+dish:RAM_Dish
+
+served:RAM_PNPlace {
+    condition = `get_name(this).startswith("served_")`;
+}
+:RAM_generic_link (served -> dish)

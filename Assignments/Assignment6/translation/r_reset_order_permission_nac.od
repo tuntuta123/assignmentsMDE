@@ -1,0 +1,4 @@
+# only one reset transition
+resetPermission:RAM_PNTransition {
+    condition = `get_name(this) == "reset_order_permission"`;
+}

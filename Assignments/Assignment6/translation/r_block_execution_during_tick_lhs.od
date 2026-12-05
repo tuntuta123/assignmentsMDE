@@ -6,8 +6,8 @@ timeAdvancing:RAM_PNPlace {
 # these operations must not interfere with time advancement
 # tick transitions and permission updates intentionally excluded
 
-# don't forget to also add take order and serve when they're completed
+# starting/finishing steps, taking orders and serving orders
 
 operation:RAM_PNTransition {
-    condition = `get_name(this).startswith(("start_", "finish_"))`;
+    condition = `get_name(this).startswith(("start_", "finish_", "take_order_", "serve_"))`;
 }

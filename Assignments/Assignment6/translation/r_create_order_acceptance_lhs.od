@@ -1,0 +1,20 @@
+# receiving an order for a dish puts it in front of the FIRST step of that dish
+dish:RAM_Dish
+firstStep:RAM_Step
+dishStep:RAM_hasStep (dish -> firstStep)
+
+ready:RAM_PNPlace {
+    condition = `get_name(this).startswith("ready_")`;
+}
+eligible:RAM_PNPlace {
+    condition = `get_name(this).startswith("eligible_")`;
+}
+readyLink:RAM_generic_link (ready -> firstStep)
+eligibleLink:RAM_generic_link (eligible -> firstStep)
+
+orderPermission:RAM_PNPlace {
+    condition = `get_name(this) == "order_permission"`;
+}
+orderTaken:RAM_PNPlace {
+    condition = `get_name(this) == "order_taken"`;
+}

@@ -1,0 +1,20 @@
+orderPermission:RAM_PNPlace
+orderTaken:RAM_PNPlace
+timeAdvancing:RAM_PNPlace
+endTick:RAM_PNTransition
+
+resetPermission:RAM_PNTransition {
+    name = `"reset_order_permission"`;
+}
+
+# if an order was taken in this timestep, give the permission back
+:RAM_arc (orderTaken -> resetPermission)
+:RAM_arc (resetPermission -> orderPermission)
+
+# self-loop: only possible during time advancement
+:RAM_arc (timeAdvancing -> resetPermission)
+:RAM_arc (resetPermission -> timeAdvancing)
+
+# time advancement cannot end before the permission is back,
+# so a new order can be received in every timestep
+:RAM_inh_arc (orderTaken -> endTick)

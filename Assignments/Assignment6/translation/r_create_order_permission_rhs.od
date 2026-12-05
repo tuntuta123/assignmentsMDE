@@ -1,0 +1,26 @@
+timeAdvancing:RAM_PNPlace
+
+# 1 token: an order may still be received in the current timestep
+orderPermission:RAM_PNPlace {
+    name = `"order_permission"`;
+}
+orderPermissionState:RAM_PNPlaceState {
+    name = `"order_permission_state"`;
+    RAM_numTokens = `1`;
+}
+:RAM_pn_of (orderPermissionState -> orderPermission)
+
+# 1 token: an order has been received in the current timestep
+# this is the complement of order_permission: petri nets cannot test a place for being empty
+# without inhibitor arcs, so this place lets the time control see that the permission was used
+orderTaken:RAM_PNPlace {
+    name = `"order_taken"`;
+}
+orderTakenState:RAM_PNPlaceState {
+    name = `"order_taken_state"`;
+    RAM_numTokens = `0`;
+}
+:RAM_pn_of (orderTakenState -> orderTaken)
+
+# the take_order transitions (one per dish) are created by create_order_acceptance
+# refilling the permission is done by reset_order_permission

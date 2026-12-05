@@ -1,0 +1,16 @@
+# an order is served after the LAST step of its dish is finished
+dish:RAM_Dish
+lastStep:RAM_Step
+dishStep:RAM_hasStep (dish -> lastStep)
+
+finish:RAM_PNTransition {
+    condition = `get_name(this).startswith("finish_")`;
+}
+finishLink:RAM_generic_link (finish -> lastStep)
+
+timeAdvancing:RAM_PNPlace {
+    condition = `get_name(this) == "time_advancing"`;
+}
+endTick:RAM_PNTransition {
+    condition = `get_name(this) == "end_tick"`;
+}

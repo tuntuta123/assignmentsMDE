@@ -1,0 +1,257 @@
+
+boiledNoodlesState:DishState {
+    served = 0;
+}
+boiledNoodles:Dish {
+    difficulty = 1;
+    cooktime = 5;
+    serves = 2;
+    dishName = "boiled noodles";
+}
+water:Water {
+    amount = 2;
+    unit = "liter";
+}
+chefState:CookState {
+    busy = False;
+}
+stoveState:ToolState {
+    inUse = False;
+}
+potState:ToolState {
+    inUse = False;
+}
+step2:Step {
+    duration = 1;
+    number = 2;
+    description = "add salt and mix";
+}
+step1:Step {
+    description = "Boil water and cook the noodles";
+    duration = 3;
+    number = 1;
+}
+pot:Pot
+processing_step2_1:PNPlace
+pending_step1:PNPlace
+processing_step1_2:PNPlace
+ready_step2:PNPlace
+tick_permission_step1:PNPlace
+ready_step1:PNPlace
+tool_stove:PNPlace
+processing_step2_0:PNPlace
+tick_permission_step2:PNPlace
+time_advancing:PNPlace
+tool_pot:PNPlace
+cook_chef:PNPlace
+eligible_step1:PNPlace
+pending_step2:PNPlace
+processing_step1_1:PNPlace
+processing_step1_0:PNPlace
+has_moved_chef:PNPlace
+eligible_step2:PNPlace
+processing_step1_3:PNPlace
+ready_state_step2:PNPlaceState {
+    numTokens = 0;
+}
+pending_state_step1:PNPlaceState {
+    numTokens = 0;
+}
+tick_permission_state_step1:PNPlaceState {
+    numTokens = 0;
+}
+eligible_state_step2:PNPlaceState {
+    numTokens = 0;
+}
+pending_state_step2:PNPlaceState {
+    numTokens = 0;
+}
+processing_state_step1_3:PNPlaceState {
+    numTokens = 0;
+}
+tick_permission_state_step2:PNPlaceState {
+    numTokens = 0;
+}
+processing_state_step2_1:PNPlaceState {
+    numTokens = 0;
+}
+eligible_state_step1:PNPlaceState {
+    numTokens = 0;
+}
+ps:PNPlaceState {
+    numTokens = 1;
+}
+hasMovedState:PNPlaceState {
+    numTokens = 0;
+}
+timeAdvancingState:PNPlaceState {
+    numTokens = 0;
+}
+processing_state_step1_1:PNPlaceState {
+    numTokens = 0;
+}
+ps0:PNPlaceState {
+    numTokens = 1;
+}
+processing_state_step1_2:PNPlaceState {
+    numTokens = 0;
+}
+processing_state_step1_0:PNPlaceState {
+    numTokens = 0;
+}
+ready_state_step1:PNPlaceState {
+    numTokens = 0;
+}
+processing_state_step2_0:PNPlaceState {
+    numTokens = 0;
+}
+availableState:PNPlaceState {
+    numTokens = 1;
+}
+salt:Salt {
+    amount = 5;
+    unit = "grams";
+}
+chef:Cook {
+    skillLevel = 1;
+    name = "Freddy";
+}
+clock:Clock {
+    time = 0;
+}
+advance_time:PNTransition
+tick_step2_1:PNTransition
+tick_step1_3:PNTransition
+finish_step1:PNTransition
+end_tick:PNTransition
+grant_permission_step1:PNTransition
+skip_tick_step2:PNTransition
+tick_step1_1:PNTransition
+skip_tick_step1:PNTransition
+start_step2:PNTransition
+grant_permission_step2:PNTransition
+tick_step1_2:PNTransition
+finish_step2:PNTransition
+start_step1:PNTransition
+noodles:Noodles {
+    unit = "grams";
+    amount = 200;
+}
+stove:Stove
+mixing:Mixing {
+    attended = True;
+}
+cooking:Cooking {
+    attended = True;
+}
+:hasIngredient (step1 -> noodles)
+:hasIngredient (step1 -> water)
+:hasIngredient (step2 -> salt)
+:generic_link (start_step2 -> step2)
+:generic_link (tick_permission_step2 -> step2)
+:generic_link (finish_step1 -> step1)
+:generic_link (pending_step2 -> step2)
+:generic_link (skip_tick_step2 -> step2)
+:generic_link (has_moved_chef -> chef)
+:generic_link (pending_step1 -> step1)
+:generic_link (tick_step1_3 -> step1)
+:generic_link (processing_step2_1 -> step2)
+:generic_link (tick_step1_2 -> step1)
+:generic_link (start_step1 -> step1)
+:generic_link (eligible_step1 -> step1)
+:generic_link (processing_step1_2 -> step1)
+:generic_link (grant_permission_step2 -> step2)
+:generic_link (cook_chef -> chef)
+:generic_link (tick_permission_step1 -> step1)
+:generic_link (grant_permission_step1 -> step1)
+:generic_link (processing_step1_3 -> step1)
+:generic_link (eligible_step2 -> step2)
+:generic_link (tick_step1_1 -> step1)
+:generic_link (tool_pot -> pot)
+:generic_link (skip_tick_step1 -> step1)
+:generic_link (ready_step2 -> step2)
+:generic_link (tool_stove -> stove)
+:generic_link (finish_step2 -> step2)
+:generic_link (ready_step1 -> step1)
+:generic_link (processing_step1_0 -> step1)
+:generic_link (tick_step2_1 -> step2)
+:generic_link (processing_step1_1 -> step1)
+:generic_link (processing_step2_0 -> step2)
+:inh_arc (time_advancing -> advance_time)
+:inh_arc (processing_step1_0 -> skip_tick_step1)
+:inh_arc (pending_step1 -> end_tick)
+:inh_arc (processing_step1_2 -> skip_tick_step1)
+:inh_arc (processing_step1_1 -> skip_tick_step1)
+:inh_arc (tick_permission_step2 -> end_tick)
+:inh_arc (tick_permission_step1 -> end_tick)
+:inh_arc (pending_step2 -> end_tick)
+:inh_arc (processing_step2_0 -> skip_tick_step2)
+:hasStep (boiledNoodles -> step1)
+:hasStep (boiledNoodles -> step2)
+:hasCook (step1 -> chef)
+:hasCook (step2 -> chef)
+:nextStep (step1 -> step2)
+:stateOfDish (boiledNoodlesState -> boiledNoodles)
+:hasAction (step2 -> mixing)
+:hasAction (step1 -> cooking)
+:pn_of (processing_state_step2_0 -> processing_step2_0)
+:pn_of (processing_state_step2_1 -> processing_step2_1)
+:pn_of (tick_permission_state_step1 -> tick_permission_step1)
+:pn_of (tick_permission_state_step2 -> tick_permission_step2)
+:pn_of (ready_state_step2 -> ready_step2)
+:pn_of (processing_state_step1_3 -> processing_step1_3)
+:pn_of (timeAdvancingState -> time_advancing)
+:pn_of (hasMovedState -> has_moved_chef)
+:pn_of (processing_state_step1_1 -> processing_step1_1)
+:pn_of (ps -> tool_pot)
+:pn_of (eligible_state_step2 -> eligible_step2)
+:pn_of (pending_state_step2 -> pending_step2)
+:pn_of (processing_state_step1_2 -> processing_step1_2)
+:pn_of (ps0 -> tool_stove)
+:pn_of (availableState -> cook_chef)
+:pn_of (pending_state_step1 -> pending_step1)
+:pn_of (eligible_state_step1 -> eligible_step1)
+:pn_of (processing_state_step1_0 -> processing_step1_0)
+:pn_of (ready_state_step1 -> ready_step1)
+:stateOfTool (stoveState -> stove)
+:stateOfTool (potState -> pot)
+:hasTool (step1 -> stove)
+:hasTool (step1 -> pot)
+:hasTool (step2 -> pot)
+:stateOfCook (chefState -> chef)
+:arc (start_step2 -> processing_step2_0)
+:arc (start_step1 -> processing_step1_0)
+:arc (tick_step2_1 -> processing_step2_1)
+:arc (grant_permission_step1 -> eligible_step1)
+:arc (pending_step1 -> grant_permission_step1)
+:arc (tick_permission_step2 -> tick_step2_1)
+:arc (processing_step1_2 -> tick_step1_3)
+:arc (processing_step1_1 -> tick_step1_2)
+:arc (finish_step1 -> pending_step2)
+:arc (tick_step1_2 -> processing_step1_2)
+:arc (tick_permission_step2 -> skip_tick_step2)
+:arc (processing_step1_3 -> finish_step1)
+:arc (tick_permission_step1 -> skip_tick_step1)
+:arc (ready_step2 -> start_step2)
+:arc (processing_step2_1 -> finish_step2)
+:arc (tick_permission_step1 -> tick_step1_2)
+:arc (ready_step1 -> start_step1)
+:arc (finish_step1 -> ready_step2)
+:arc (eligible_step1 -> start_step1)
+:arc (tick_permission_step1 -> tick_step1_1)
+:arc (time_advancing -> end_tick)
+:arc (tick_permission_step1 -> tick_step1_3)
+:arc (advance_time -> time_advancing)
+:arc (advance_time -> tick_permission_step2)
+:arc (processing_step2_0 -> tick_step2_1)
+:arc (grant_permission_step2 -> time_advancing)
+:arc (grant_permission_step1 -> time_advancing)
+:arc (grant_permission_step2 -> eligible_step2)
+:arc (tick_step1_3 -> processing_step1_3)
+:arc (processing_step1_0 -> tick_step1_1)
+:arc (advance_time -> tick_permission_step1)
+:arc (tick_step1_1 -> processing_step1_1)
+:arc (pending_step2 -> grant_permission_step2)
+:arc (time_advancing -> grant_permission_step2)
+:arc (eligible_step2 -> start_step2)
+:arc (time_advancing -> grant_permission_step1)

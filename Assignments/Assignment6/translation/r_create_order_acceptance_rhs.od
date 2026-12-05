@@ -1,0 +1,27 @@
+dish:RAM_Dish
+firstStep:RAM_Step
+dishStep:RAM_hasStep (dish -> firstStep)
+
+ready:RAM_PNPlace
+eligible:RAM_PNPlace
+readyLink:RAM_generic_link (ready -> firstStep)
+eligibleLink:RAM_generic_link (eligible -> firstStep)
+
+orderPermission:RAM_PNPlace
+orderTaken:RAM_PNPlace
+
+takeOrder:RAM_PNTransition {
+    name = `f"take_order_{get_name(matched('dish'))}"`;
+}
+:RAM_generic_link (takeOrder -> dish)
+
+# receiving an order uses up the order permission of this timestep
+:RAM_arc (orderPermission -> takeOrder)
+:RAM_arc (takeOrder -> orderTaken)
+
+# the new order waits in front of the first step
+:RAM_arc (takeOrder -> ready)
+
+# the order also gets an eligibility token right away (instead of going through the pending place),
+# so the first step can be started in the same timestep the order is received
+:RAM_arc (takeOrder -> eligible)

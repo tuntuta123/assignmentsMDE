@@ -1,0 +1,12 @@
+orderPermission:RAM_PNPlace {
+    condition = `get_name(this) == "order_permission"`;
+}
+orderTaken:RAM_PNPlace {
+    condition = `get_name(this) == "order_taken"`;
+}
+timeAdvancing:RAM_PNPlace {
+    condition = `get_name(this) == "time_advancing"`;
+}
+endTick:RAM_PNTransition {
+    condition = `get_name(this) == "end_tick"`;
+}

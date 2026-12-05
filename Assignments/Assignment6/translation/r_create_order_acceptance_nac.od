@@ -1,0 +1,5 @@
+# the step is not the first step if another step comes before it
+firstStep:RAM_Step
+
+previousStep:RAM_Step
+:RAM_nextStep (previousStep -> firstStep)

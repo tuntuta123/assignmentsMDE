@@ -1,0 +1,4 @@
+# only one global order permission
+orderPermission:RAM_PNPlace {
+    condition = `get_name(this) == "order_permission"`;
+}
